@@ -7,12 +7,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout Code') {
-            steps {
-                git branch: 'main', url: 'https://github.com/YOUR_USERNAME/my-eks-app.git'
-            }
-        }
-
         stage('Build Docker Image') {
             steps {
                 sh "docker build -t $DOCKER_IMAGE:${BUILD_NUMBER} ."
